@@ -19,7 +19,7 @@ body {
 /* Лента приглашения по центру */
 .invitation {
     max-width: 460px;
-    min-height: 3500px;
+    min-height: 3200px;
     margin: 0 auto;
     background: #fbf8f1;
     position: relative;
@@ -28,7 +28,7 @@ body {
     overflow: hidden;
 }
 
-/* Основная линия */
+/* Основная линия — растягивается по всей высоте .invitation */
 .main-swirl {
     position: absolute;
     top: 0;
@@ -58,7 +58,6 @@ body {
     padding-top: 10px;
     padding-bottom: 20px;
     overflow: visible;
-    text-align: center;   /* ← центрируем блок имён */
 }
 
 /* ===== Типографика ===== */
@@ -80,8 +79,8 @@ body {
     font-size: 1.8rem;
     color: #8b1e13;
     display: block;
-    margin: -8px 0 -8px 0;
-    text-align: center;   /* ← амперсанд по центру */
+    margin: -8px 0 -8px 40px;
+    text-align: left;
 }
 
 .cursive-small {
@@ -127,13 +126,12 @@ body {
     display: inline-block;
     padding: 20px 10px;
     line-height: 1;
-    text-align: center;   /* ← имена по центру */
 }
 
 .ghost-name {
     position: absolute;
     top: 45%;
-    left: -20px;          /* ← придвинули ближе к именам */
+    left: -50px;
     font-family: 'Marck Script', cursive;
     font-size: 2.6rem;
     color: rgba(139, 30, 19, 0.13);
@@ -274,14 +272,8 @@ body {
     margin-bottom: 0;
 }
 
-/* Церемония — опущена */
-.timeline-item:nth-child(2) {
-    margin-top: 80px;
-}
-
-/* Начало банкета — ещё ниже */
 .timeline-item:nth-child(3) {
-    margin-top: 220px;
+    margin-top: 130px;
 }
 
 .timeline-item--left {
@@ -337,7 +329,7 @@ body {
     color: #4a1220;
 }
 
-/* ===== Фото площадки ===== */
+/* ===== Фото площадки в блоке «Ждём Вас» ===== */
 .location-photo-wrap {
     margin: 20px auto 25px;
     max-width: 300px;
@@ -383,6 +375,7 @@ body {
     max-width: 340px;
 }
 
+/* Разделитель между абзацами в бордовом блоке — звёздочка */
 .block--highlight .paragraph + .paragraph {
     margin-top: 30px;
     padding-top: 30px;
@@ -433,7 +426,7 @@ body {
     margin: 0 auto;
 }
 
-/* ===== Палитра цветов ===== */
+/* ===== Палитра цветов дресс-кода ===== */
 .palette {
     display: flex;
     justify-content: center;
@@ -450,27 +443,7 @@ body {
     box-shadow: 0 4px 12px rgba(74, 18, 32, 0.12);
 }
 
-/* ===== Блок «Второй день» ===== */
-.block--afterparty {
-    padding: 40px 20px;
-    text-align: center;
-}
-
-.block--afterparty .cursive-heading.big {
-    color: #5c1a2b;
-    margin-bottom: 25px;
-}
-
-.block--afterparty .paragraph {
-    max-width: 340px;
-    margin: 0 auto 18px;
-}
-
-.block--afterparty .paragraph:last-child {
-    margin-bottom: 0;
-}
-
-/* ===== Обратный отсчёт ===== */
+/* ===== Обратный отсчёт — бордовые квадратики ===== */
 .block--countdown {
     padding: 30px 20px;
     text-align: center;
@@ -521,7 +494,7 @@ body {
     margin-top: 6px;
 }
 
-/* ===== RSVP форма ===== */
+/* ===== RSVP форма — в плашке ===== */
 .block--rsvp {
     padding: 40px 0 50px;
 }
@@ -626,59 +599,6 @@ body {
 
 .button-outline:hover {
     background: #5c1a2b;
-    color: #fbf8f1;
-}
-
-/* ===== Блок «Вопросы» / Организатор ===== */
-.block--contacts {
-    padding: 40px 20px 50px;
-    text-align: center;
-}
-
-.block--contacts .cursive-heading.big {
-    color: #5c1a2b;
-    margin-bottom: 20px;
-}
-
-.block--contacts .paragraph {
-    max-width: 340px;
-    margin: 0 auto 15px;
-}
-
-.block--contacts .paragraph strong {
-    color: #8b1e13;
-    font-weight: 500;
-}
-
-.contacts-phone {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-style: italic;
-    color: #8b1e13;
-    margin: 10px 0 25px;
-    letter-spacing: 1px;
-}
-
-/* Бордовая сплошная кнопка */
-.button-filled {
-    display: inline-block;
-    padding: 14px 38px;
-    background: linear-gradient(160deg, #6b1f2e, #4a1220);
-    color: #f2d9b0;
-    text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    border-radius: 50px;
-    border: 1px solid rgba(242, 217, 176, 0.4);
-    box-shadow: 0 8px 20px rgba(74, 18, 32, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.button-filled:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(74, 18, 32, 0.35);
     color: #fbf8f1;
 }
 
@@ -877,18 +797,18 @@ footer {
 @media (max-width: 500px) {
     .invitation {
         padding: 30px 20px 0;
-        min-height: 3100px;
+        min-height: 2700px;
     }
     .script-name {
         font-size: 2.6rem;
     }
     .amp {
         font-size: 1.5rem;
-        margin-left: 0;
+        margin-left: 30px;
     }
     .ghost-name {
         font-size: 2rem;
-        left: -10px;   /* ← ближе к именам на мобильном */
+        left: -30px;
     }
     .cursive-heading.big {
         font-size: 2rem;
@@ -913,11 +833,8 @@ footer {
     .timeline-item {
         max-width: 72%;
     }
-    .timeline-item:nth-child(2) {
-        margin-top: 100px;
-    }
     .timeline-item:nth-child(3) {
-        margin-top: 200px;
+        margin-top: 150px;
     }
     .block--location {
         margin: 40px -20px 15px;
@@ -938,9 +855,6 @@ footer {
     }
     .block--dresscode {
         padding: 25px 15px 10px;
-    }
-    .block--afterparty {
-        padding: 30px 15px;
     }
     .palette {
         gap: 10px;
@@ -968,17 +882,6 @@ footer {
     .rsvp-card {
         padding: 25px 18px;
     }
-    .block--contacts {
-        padding: 30px 15px 40px;
-    }
-    .contacts-phone {
-        font-size: 1.4rem;
-    }
-    .button-filled {
-        padding: 12px 28px;
-        font-size: 0.75rem;
-        letter-spacing: 2px;
-    }
     .envelope {
         width: 260px;
         height: 180px;
@@ -1001,5 +904,134 @@ footer {
     .sound-toggle svg {
         width: 18px;
         height: 18px;
+    }
+}
+
+.dresscode-looks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.dresscode-look {
+    flex: 1 1 220px;
+    max-width: 280px;
+    padding: 18px 20px;
+    border: 1px solid #7a1f2b;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    text-align: center;
+}
+
+.dresscode-look__day {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8b1e13;
+    margin-bottom: 8px;
+}
+
+.dresscode-look__items {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    color: #3d2b1f;
+    margin: 0;
+}
+
+.dresscode-photo-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+    padding: 16px;
+    background: #7a1f2b;
+    border-radius: 16px;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dresscode-photo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+/* ===== Кнопка «Написать в Telegram» ===== */
+.button-telegram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 44px;          /* выше и шире */
+    margin-top: 22px;
+    background: linear-gradient(160deg, #6b1f2e, #4a1220);
+    color: #f2d9b0;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;          /* чуть крупнее */
+    font-weight: 400;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(242, 217, 176, 0.55);
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(74, 18, 32, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    line-height: 1;
+}
+
+.button-telegram::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(242, 217, 176, 0.25) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.button-telegram:hover {
+    background: linear-gradient(160deg, #7a2436, #5c1a2b);
+    color: #fff4dc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(74, 18, 32, 0.38);
+}
+
+.button-telegram:hover::before {
+    transform: translateX(100%);
+}
+
+.button-telegram:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(74, 18, 32, 0.3);
+}
+
+.button-telegram__icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* Мобильная версия */
+@media (max-width: 500px) {
+    .button-telegram {
+        padding: 11px 32px;      /* на мобильных тоже выше и шире */
+        margin-top: 18px;
+        font-size: 0.7rem;
+        letter-spacing: 1.8px;
+        gap: 8px;
+    }
+    .button-telegram__icon {
+        width: 16px;
+        height: 16px;
     }
 }
